@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blueprint do Método Mulher Memorável™ | Mariana Beloti</title>
+  <style>
+    :root {
+      --bg: #fbf7f1;
+      --paper: #fffdf9;
+      --ink: #2d2622;
+      --muted: #76675d;
+      --gold: #c99a5b;
+      --rose: #d8aaa0;
+      --blush: #f3dfd7;
+      --champagne: #f7eadb;
+      --line: rgba(45,38,34,.14);
+      --shadow: 0 22px 60px rgba(83, 54, 38, .12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(216,170,160,.32), transparent 35%),
+        radial-gradient(circle at 85% 12%, rgba(201,154,91,.22), transparent 32%),
+        linear-gradient(180deg, #fffaf5 0%, var(--bg) 45%, #f8efe5 100%);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 250, 245, .82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(201,154,91,.25);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .navlinks a {
+      font-size: 13px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 74px 22px 34px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.64);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: .98;
+      margin: 22px 0 18px;
+      letter-spacing: -.045em;
+    }
+
+    .hero p.lead {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+
+    .promise {
+      background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(247,234,219,.88));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .promise strong { color: #7b4e20; }
+
+    .hero-card {
+      background: rgba(255,253,249,.78);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -70px -40px auto auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(216,170,160,.35);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      position: relative;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 30px;
+      color: #8f5d2b;
+      line-height: 1;
+    }
+
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 44px 0 18px;
+    }
+
+    .section-title h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -.03em;
+    }
+
+    .section-title p { margin: 0; max-width: 560px; color: var(--muted); }
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .step {
+      background: rgba(255,255,255,.68);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 136px;
+    }
+
+    .step small {
+      color: #946230;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: .08em;
+      font-size: 11px;
+    }
+
+    .step h3 { margin: 8px 0 6px; line-height: 1.18; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .module {
+      margin: 28px 0;
+      background: rgba(255,253,249,.82);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(83,54,38,.08);
+    }
+
+    .module-head {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(247,234,219,.95), rgba(255,253,249,.85));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .module-num {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2d2622, #8b6038);
+      color: white;
+      font-size: 34px;
+      font-weight: 900;
+      box-shadow: 0 18px 36px rgba(45,38,34,.18);
+    }
+
+    .module h2 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      letter-spacing: -.02em;
+    }
+
+    .tagline {
+      display: inline-flex;
+      margin-bottom: 12px;
+      color: #8b6038;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 12px;
+    }
+
+    .module p { margin: 0; color: var(--muted); }
+
+    .lesson-list { padding: 18px; }
+
+    details.lesson {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    details.lesson[open] { box-shadow: 0 16px 36px rgba(83,54,38,.08); }
+
+    summary {
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 850;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--champagne);
+      color: #8b6038;
+      font-weight: 900;
+    }
+    details[open] summary::after { content: "−"; }
+
+    .lesson-body {
+      padding: 0 20px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .box {
+      background: #fffaf5;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .box.full { grid-column: 1 / -1; }
+    .box h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: #9a6935;
+    }
+    .box p, .box ul { margin: 0; color: var(--muted); font-size: 15px; }
+    .box ul { padding-left: 18px; }
+
+    .trigger-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trigger-tags span {
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: white;
+      border: 1px solid var(--line);
+      color: #744f2b;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .bonus {
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 34px rgba(83,54,38,.07);
+    }
+
+    .bonus b { display:block; font-size: 18px; margin-bottom: 8px; }
+    .bonus p { margin:0; color: var(--muted); }
+
+    .footer {
+      margin-top: 50px;
+      padding: 46px 22px;
+      text-align: center;
+      background: #2d2622;
+      color: #fff8ef;
+    }
+    .footer h2 { font-family: Georgia, "Times New Roman", serif; font-size: 40px; margin: 0 0 10px; }
+    .footer p { max-width: 780px; margin: 0 auto; color: rgba(255,248,239,.76); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 44px; }
+      .journey { grid-template-columns: repeat(2, 1fr); }
+      .bonus-grid { grid-template-columns: 1fr 1fr; }
+      .module-head { grid-template-columns: 1fr; }
+      .lesson-body { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 560px) {
+      .journey, .bonus-grid, .stat-grid { grid-template-columns: 1fr; }
+      .module-head, .lesson-list { padding: 16px; }
+      .module h2 { font-size: 28px; }
+    }
+
+    @media print {
+      .topbar { position: static; }
+      details.lesson { break-inside: avoid; }
+      details.lesson { open: true; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="mark">MM</span><span>Método Mulher Memorável™</span></a>
+      <div class="navlinks">
+        <a href="#jornada">Jornada</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#bonus">Bônus</a>
+        <a href="#entrega">Entrega Final</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Blueprint estratégico • Mariana Beloti</span>
+        <h1>Engenharia do Método Mulher Memorável™</h1>
+        <p class="lead">Uma jornada educacional e emocional para transformar a relação da mulher com sua imagem, seu guarda-roupa e sua presença.</p>
+        <div class="promise">
+          <strong>Promessa central:</strong> ao concluir o método, a aluna será capaz de abrir o guarda-roupa e saber exatamente o que vestir, sentindo-se bonita, elegante e segura em qualquer ocasião, sem depender de tendências ou comprar roupas o tempo todo.
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="stat-grid">
+          <div class="stat"><b>10</b><span>Módulos de transformação</span></div>
+          <div class="stat"><b>50</b><span>Aulas estruturadas</span></div>
+          <div class="stat"><b>6</b><span>Bônus estratégicos</span></div>
+          <div class="stat"><b>90</b><span>Dias de evolução guiada</span></div>
+        </div>
+        <p style="margin-top:20px; color:var(--muted); position:relative;">Este documento foi desenhado para orientar gravação, narrativa, retenção, exercícios e condução da audiência até a transformação prometida.</p>
+      </aside>
+    </section>
+
+    <section class="container" id="jornada">
+      <div class="section-title">
+        <h2>A jornada da aluna</h2>
+        <p>A aluna não apenas assiste aulas. Ela atravessa etapas emocionais e práticas que a levam de confusão e insegurança para clareza, elegância e presença.</p>
+      </div>
+      <div class="journey">
+        <div class="step"><small>Etapa 1</small><h3>Despertar</h3><p>Ela entende que imagem começa na decisão de se tornar uma nova versão de si.</p></div>
+        <div class="step"><small>Etapa 2</small><h3>Descoberta</h3><p>Ela identifica sua essência, seus estilos e o que deseja comunicar.</p></div>
+        <div class="step"><small>Etapa 3</small><h3>Organização</h3><p>Ela transforma o guarda-roupa em uma ferramenta de clareza.</p></div>
+        <div class="step"><small>Etapa 4</small><h3>Composição</h3><p>Ela aprende a montar looks com intenção, proporção e equilíbrio.</p></div>
+        <div class="step"><small>Etapa 5</small><h3>Harmonia</h3><p>Ela usa cores como recurso de beleza, comunicação e confiança.</p></div>
+        <div class="step"><small>Etapa 6</small><h3>Contexto</h3><p>Ela sabe se vestir para cada ocasião sem perder identidade.</p></div>
+        <div class="step"><small>Etapa 7</small><h3>Consumo</h3><p>Ela compra menos, compra melhor e deixa de desperdiçar dinheiro.</p></div>
+        <div class="step"><small>Etapa 8</small><h3>Refinamento</h3><p>Ela entende o poder dos detalhes, acessórios e acabamentos.</p></div>
+        <div class="step"><small>Etapa 9</small><h3>Presença</h3><p>Ela aprende que elegância também é comportamento, postura e comunicação.</p></div>
+        <div class="step"><small>Etapa 10</small><h3>Legado</h3><p>Ela consolida sua assinatura visual e seu plano de evolução.</p></div>
+      </div>
+    </section>
+
+    <section class="container" id="modulos">
+      <div class="section-title">
+        <h2>Plano completo de aulas</h2>
+        <p>Cada aula contém objetivo, conteúdo, transformação esperada, gatilhos mentais, exercício prático e gancho para a próxima aula.</p>
+      </div>
+
+      <article class="module" id="m1">
+        <div class="module-head">
+          <div class="module-num">01</div>
+          <div><span class="tagline">Despertar</span><h2>A Mulher que Você Quer se Tornar</h2><p>Base emocional do método. Antes de falar de roupa, a Mariana conduz a aluna a entender que imagem é consequência da identidade que ela escolhe construir.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson" open><summary>Aula 1 — Boas-vindas ao Método Mulher Memorável™</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Receber a aluna, gerar conexão e mostrar que ela está iniciando uma jornada de transformação, não apenas um curso sobre roupas.</p></div><div class="box"><h4>Conteúdo</h4><p>Apresentação da Mariana, visão do método, promessa central e o compromisso emocional necessário para evoluir.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna sente esperança, pertencimento e clareza sobre o caminho que irá percorrer.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Autoridade</span><span>Pertencimento</span><span>Compromisso</span><span>Futuro desejável</span></div></div><div class="box"><h4>Exercício</h4><p>Escrever uma carta para si mesma: “Como desejo me sentir ao final deste método?”</p></div><div class="box"><h4>Gancho</h4><p>“Na próxima aula, você vai entender por que algumas mulheres são lembradas antes mesmo de dizer uma palavra.”</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — O poder da primeira impressão</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mostrar que imagem comunica antes da fala e que vestir-se bem é uma forma de posicionamento.</p></div><div class="box"><h4>Conteúdo</h4><p>Primeira impressão, comunicação visual, coerência entre aparência, intenção e ambiente.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna passa a perceber a roupa como mensagem, não como vaidade superficial.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Consciência</span><span>Autoridade</span><span>Prova social</span><span>Identificação</span></div></div><div class="box"><h4>Exercício</h4><p>Escolher três ocasiões recentes e responder: “Que imagem eu transmiti ali?”</p></div><div class="box"><h4>Gancho</h4><p>“Agora que você sabe que comunica algo, vamos descobrir o erro que faz tantas mulheres passarem despercebidas.”</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — O erro que faz muitas mulheres parecerem invisíveis</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Gerar identificação com a dor da mulher que se arruma, mas sente que nada transmite quem ela é.</p></div><div class="box"><h4>Conteúdo</h4><p>Roupas sem intenção, escolhas automáticas, medo de aparecer, excesso de básico e ausência de assinatura pessoal.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna reconhece seus padrões e entende que pode mudar sem perder autenticidade.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Dor</span><span>Identificação</span><span>Contraste</span><span>Consciência</span></div></div><div class="box"><h4>Exercício</h4><p>Listar três escolhas de roupa que ela repete por insegurança ou falta de clareza.</p></div><div class="box"><h4>Gancho</h4><p>“Na próxima aula, vamos olhar para o espelho de uma forma diferente: não para julgar, mas para entender.”</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — O espelho revela mais do que roupas</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Trazer a autoestima para o centro da jornada e criar um vínculo emocional profundo.</p></div><div class="box"><h4>Conteúdo</h4><p>Autoimagem, comparação, fases da vida, corpo real e acolhimento da mulher atual.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna começa a se olhar com menos cobrança e mais possibilidade.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Empatia</span><span>Vulnerabilidade</span><span>Acolhimento</span><span>Transformação</span></div></div><div class="box"><h4>Exercício</h4><p>Responder: “O que eu tenho evitado enxergar em mim?” e “O que desejo valorizar?”</p></div><div class="box"><h4>Gancho</h4><p>“Na próxima aula, você vai decidir quem é a mulher que começa a nascer a partir daqui.”</p></div></div></details>
+          <details class="lesson"><summary>Aula 5 — A mulher que você decide ser a partir de hoje</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Encerrar o módulo com compromisso e preparar a aluna para descobrir seu estilo.</p></div><div class="box"><h4>Conteúdo</h4><p>Nova identidade, decisões visuais, postura de evolução e manifesto pessoal.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna assume responsabilidade pela própria imagem com entusiasmo e leveza.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Compromisso</span><span>Identidade</span><span>Progresso</span><span>Autonomia</span></div></div><div class="box"><h4>Exercício</h4><p>Criar o Manifesto da Mulher Memorável em 5 frases.</p></div><div class="box"><h4>Gancho</h4><p>“Agora que você sabe quem deseja se tornar, vamos descobrir qual estilo traduz essa mulher.”</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m2">
+        <div class="module-head">
+          <div class="module-num">02</div>
+          <div><span class="tagline">Descoberta</span><h2>Descobrindo Sua Identidade</h2><p>A aluna sai da confusão estética e começa a reconhecer quais estilos, referências e sensações traduzem sua essência.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — Os estilos universais</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Apresentar os principais estilos e mostrar que estilo não é uma caixa rígida, mas um ponto de partida.</p></div><div class="box"><h4>Conteúdo</h4><p>Estilos clássicos, elegante, romântico, criativo, natural, moderno, sensual e dramático.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna identifica possibilidades e para de acreditar que precisa copiar outra mulher.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Curiosidade</span><span>Clareza</span><span>Autoridade</span><span>Identificação</span></div></div><div class="box"><h4>Exercício prático</h4><p>Marcar os três estilos com os quais mais se identifica.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos descobrir qual desses estilos realmente predomina em você.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — Como descobrir seu estilo predominante</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ajudar a aluna a reconhecer padrões de preferência, rotina e imagem desejada.</p></div><div class="box"><h4>Conteúdo</h4><p>Perguntas de autoconhecimento, referências visuais, estilo de vida e coerência com a rotina.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela começa a nomear seu estilo com segurança.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Autoconhecimento</span><span>Progresso</span><span>Personalização</span><span>Clareza</span></div></div><div class="box"><h4>Exercício prático</h4><p>Preencher o Diagnóstico de Estilo Pessoal.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Depois de descobrir seu estilo, vamos entender como misturar referências sem perder elegância.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — Misturando estilos com elegância</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar que uma mulher pode ter mais de uma camada visual sem parecer confusa.</p></div><div class="box"><h4>Conteúdo</h4><p>Combinação de estilos, predominância, detalhes de contraste e equilíbrio entre personalidade e sofisticação.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna percebe que não precisa escolher entre ser prática, feminina, forte ou elegante: ela pode integrar tudo.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Liberdade</span><span>Contraste</span><span>Possibilidade</span><span>Sofisticação</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar três combinações: base + detalhe de personalidade.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos transformar isso em algo só seu: uma identidade visual única.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — Criando uma identidade visual única</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Conduzir a aluna a construir uma assinatura estética própria.</p></div><div class="box"><h4>Conteúdo</h4><p>Palavras-chave de estilo, referências, elementos recorrentes e imagem desejada.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela começa a perceber que pode ser reconhecida por uma presença visual consistente.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Identidade</span><span>Exclusividade</span><span>Autoridade</span><span>Pertencimento</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar o Mapa do Estilo com 5 palavras que deseja comunicar.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>No próximo módulo, vamos abrir o guarda-roupa e descobrir se ele conversa com essa nova identidade.</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m3">
+        <div class="module-head">
+          <div class="module-num">03</div>
+          <div><span class="tagline">Organização</span><h2>O Guarda-Roupa Inteligente</h2><p>A aluna transforma o guarda-roupa em um ambiente de clareza, eliminando excesso, culpa e compras sem direção.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — O guarda-roupa que trabalha para você</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mudar a percepção do armário: de acúmulo de peças para ferramenta de imagem.</p></div><div class="box"><h4>Conteúdo</h4><p>Diagnóstico do guarda-roupa, peças esquecidas, repetição de looks e falta de estratégia.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela entende que o problema não é necessariamente ter pouca roupa, mas pouca clareza.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Consciência</span><span>Dor</span><span>Clareza</span><span>Solução</span></div></div><div class="box"><h4>Exercício prático</h4><p>Fotografar o guarda-roupa antes da organização.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos aprender a eliminar o que está ocupando espaço físico e emocional.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — O que eliminar sem culpa</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar a desapegar de peças que já não servem à identidade atual da aluna.</p></div><div class="box"><h4>Conteúdo</h4><p>Peças que não vestem bem, não representam, não combinam, estão danificadas ou geram culpa.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela sente alívio e percebe que abrir espaço também é parte da transformação.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Alívio</span><span>Libertação</span><span>Contraste</span><span>Compromisso</span></div></div><div class="box"><h4>Exercício prático</h4><p>Separar as peças em: fica, ajusta, doa, vende e descarta.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Depois de eliminar, precisamos proteger o que realmente vale a pena manter.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — O que manter</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar critérios para preservar peças úteis, versáteis e alinhadas à imagem desejada.</p></div><div class="box"><h4>Conteúdo</h4><p>Peças de base, peças afetivas, qualidade, caimento, rotina e repetição inteligente.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna cria segurança para reconhecer valor no que já tem.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Segurança</span><span>Valorização</span><span>Economia</span><span>Clareza</span></div></div><div class="box"><h4>Exercício prático</h4><p>Escolher 10 peças que representam a nova fase.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos descobrir as lacunas do seu armário.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — O que realmente está faltando</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Evitar compras aleatórias e criar uma lista estratégica de necessidades reais.</p></div><div class="box"><h4>Conteúdo</h4><p>Lacunas de base, ocasiões sem roupa, peças de conexão e prioridades.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela para de comprar por impulso e começa a comprar por estratégia.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Antecipação</span><span>Economia</span><span>Controle</span><span>Futuro desejável</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar uma lista de 5 peças que fariam diferença real no guarda-roupa.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos juntar tudo e criar uma base inteligente.</p></div></div></details>
+          <details class="lesson"><summary>Aula 5 — Construindo um armário inteligente</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Organizar o guarda-roupa para facilitar escolhas diárias e multiplicar combinações.</p></div><div class="box"><h4>Conteúdo</h4><p>Base neutra, peças-chave, organização visual, combinações possíveis e rotina.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela passa a sentir que tem mais opções com menos confusão.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Simplicidade</span><span>Progresso</span><span>Praticidade</span><span>Transformação</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar uma arara ou seção com peças essenciais da semana.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora que o guarda-roupa está claro, vamos aprender a montar looks de verdade.</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m4">
+        <div class="module-head">
+          <div class="module-num">04</div>
+          <div><span class="tagline">Composição</span><h2>A Arte de Montar Looks</h2><p>O módulo mais prático da jornada. A aluna aprende a sair do básico sem complicar e descobre a lógica por trás dos looks elegantes.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — Proporção e silhueta</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar como equilibrar volumes e valorizar o corpo real.</p></div><div class="box"><h4>Conteúdo</h4><p>Proporção superior/inferior, cintura, comprimento, volume e harmonia visual.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna entende por que alguns looks funcionam e outros não.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Clareza</span><span>Técnica</span><span>Autoridade</span><span>Controle</span></div></div><div class="box"><h4>Exercício prático</h4><p>Testar duas proporções diferentes com as mesmas peças.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Depois da proporção, vamos acrescentar uma peça capaz de mudar tudo.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — O poder da terceira peça</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mostrar como blazer, colete, camisa, jaqueta ou kimono elevam o look imediatamente.</p></div><div class="box"><h4>Conteúdo</h4><p>Conceito de terceira peça, sofisticação, acabamento e construção de presença.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna descobre uma forma simples de parecer mais arrumada.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Facilidade</span><span>Transformação rápida</span><span>Autoridade</span><span>Desejo</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar 3 looks com e sem terceira peça e comparar o resultado.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos usar uma estratégia elegante e simples: o monocromático.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — Monocromático sem parecer sem graça</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar combinações de uma cor ou tons próximos com sofisticação.</p></div><div class="box"><h4>Conteúdo</h4><p>Alongamento visual, texturas, variações de tom e acessórios.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela ganha uma técnica fácil para parecer mais elegante com pouco esforço.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Simplicidade</span><span>Sofisticação</span><span>Resultado rápido</span><span>Segurança</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar um look monocromático com peças do próprio guarda-roupa.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos quebrar a neutralidade com um ponto de cor.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — Ponto de cor</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar como usar cor sem exagero e sem medo.</p></div><div class="box"><h4>Conteúdo</h4><p>Bolsa, sapato, lenço, acessório, blusa ou batom como destaque estratégico.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna se sente mais criativa, mas ainda segura.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Curiosidade</span><span>Ousadia segura</span><span>Contraste</span><span>Prazer</span></div></div><div class="box"><h4>Exercício prático</h4><p>Escolher uma peça colorida e montar 2 looks com ela.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos falar de texturas, um recurso que quase ninguém usa com intenção.</p></div></div></details>
+          <details class="lesson"><summary>Aula 5 — Texturas e equilíbrio visual</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mostrar como tecidos e texturas deixam o look mais interessante.</p></div><div class="box"><h4>Conteúdo</h4><p>Jeans, alfaiataria, couro, tricô, linho, seda, brilho, opaco e combinações equilibradas.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela passa a enxergar riqueza visual além das cores.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Sofisticação</span><span>Descoberta</span><span>Exclusividade</span><span>Autoridade</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar um look com pelo menos duas texturas diferentes.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Para fechar, vamos juntar tudo em 7 looks estratégicos.</p></div></div></details>
+          <details class="lesson"><summary>Aula 6 — Projeto 7 looks</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Consolidar o aprendizado por meio de prática guiada.</p></div><div class="box"><h4>Conteúdo</h4><p>Look casual, trabalho, evento, monocromático, ponto de cor, terceira peça e look assinatura.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna ganha prova concreta de evolução e material para compartilhar.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Prova social</span><span>Progresso</span><span>Reciprocidade</span><span>Pertencimento</span></div></div><div class="box"><h4>Exercício prático</h4><p>Fotografar os 7 looks e escolher o favorito.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora que você sabe montar looks, vamos entender como as cores podem valorizar ainda mais sua imagem.</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m5">
+        <div class="module-head">
+          <div class="module-num">05</div>
+          <div><span class="tagline">Harmonia</span><h2>O Poder das Cores</h2><p>A aluna aprende a usar cores para comunicar intenção, valorizar a beleza e criar combinações mais sofisticadas.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — Psicologia das cores</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mostrar que cores transmitem mensagens emocionais e sociais.</p></div><div class="box"><h4>Conteúdo</h4><p>Cores associadas a autoridade, leveza, feminilidade, criatividade, confiança e acessibilidade.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela entende que cor também é comunicação.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Autoridade</span><span>Curiosidade</span><span>Consciência</span><span>Desejo</span></div></div><div class="box"><h4>Exercício prático</h4><p>Escolher 3 cores que deseja comunicar mais na imagem pessoal.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos transformar essa consciência em combinações práticas.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — Combinações que funcionam</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar combinações simples e elegantes para o dia a dia.</p></div><div class="box"><h4>Conteúdo</h4><p>Neutros, análogas, complementares suaves e combinações seguras.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna perde o medo de combinar cores.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Facilidade</span><span>Segurança</span><span>Técnica</span><span>Progresso</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar 3 combinações de cores com peças reais do guarda-roupa.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos falar dos tons que sustentam qualquer guarda-roupa elegante.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — O poder dos tons neutros</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Reforçar a importância dos neutros como base de sofisticação.</p></div><div class="box"><h4>Conteúdo</h4><p>Preto, branco, bege, marrom, cinza, jeans, off-white e marinho.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela entende que neutro não é sem graça quando bem usado.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Sofisticação</span><span>Segurança</span><span>Clareza</span><span>Economia</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar uma base de 5 peças neutras essenciais.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos aprender a criar pontos de destaque sem perder elegância.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — Pontos de destaque</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar como usar cor, estampa ou brilho em dose estratégica.</p></div><div class="box"><h4>Conteúdo</h4><p>Destaque no rosto, acessórios, sapatos, bolsas e terceira peça.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela aprende a chamar atenção para o lugar certo.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Controle</span><span>Desejo</span><span>Contraste</span><span>Beleza</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar um look neutro com um único ponto de destaque.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>No próximo módulo, vamos aplicar tudo isso em cada contexto da vida real.</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m6">
+        <div class="module-head">
+          <div class="module-num">06</div>
+          <div><span class="tagline">Contexto</span><h2>Elegante em Qualquer Ocasião</h2><p>A aluna aprende a adaptar sua imagem a ambientes diferentes sem se descaracterizar.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — Look de trabalho</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar como comunicar competência, elegância e personalidade no ambiente profissional.</p></div><div class="box"><h4>Conteúdo</h4><p>Alfaiataria, comprimento, tecidos, cores, acessórios e limites do casual.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela entende como se posicionar visualmente no trabalho.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Autoridade</span><span>Segurança</span><span>Status</span><span>Clareza</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar 2 looks profissionais: um básico e um mais sofisticado.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos adaptar sua imagem para momentos de fé, família e comunidade.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — Looks para igreja e encontros familiares</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Orientar escolhas respeitosas, femininas e elegantes.</p></div><div class="box"><h4>Conteúdo</h4><p>Discrição, conforto, comprimento, tecidos, leveza e adequação.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela aprende a se sentir bonita sem exagerar.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Pertencimento</span><span>Valores</span><span>Segurança</span><span>Identificação</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar um look elegante e discreto para domingo ou encontro familiar.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos falar de eventos e ocasiões especiais.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — Eventos, jantares e celebrações</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar como se vestir para ocasiões especiais sem depender de compras de última hora.</p></div><div class="box"><h4>Conteúdo</h4><p>Vestidos, conjuntos, acessórios, brilho, sapato, bolsa e maquiagem.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela se sente preparada para aparecer bem em momentos importantes.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Antecipação</span><span>Status</span><span>Desejo</span><span>Praticidade</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar uma fórmula de look para eventos usando o que já tem.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos falar de viagens e rotina corrida.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — Looks para viagens e rotina</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mostrar como montar malas inteligentes e looks funcionais sem perder estilo.</p></div><div class="box"><h4>Conteúdo</h4><p>Peças versáteis, paleta limitada, sobreposição, conforto e repetição estratégica.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela percebe que elegância também pode ser prática.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Praticidade</span><span>Economia</span><span>Controle</span><span>Simplicidade</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar uma mala cápsula de fim de semana.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos pensar em imagem para fotos e redes sociais.</p></div></div></details>
+          <details class="lesson"><summary>Aula 5 — Looks para fotos e redes sociais</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar como escolher looks que funcionam bem em imagem, vídeos e registros.</p></div><div class="box"><h4>Conteúdo</h4><p>Cores, contraste, decote, proporção, acessórios e fundo da foto.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna entende como se posicionar melhor visualmente em registros.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Prova social</span><span>Desejo</span><span>Autoridade</span><span>Visibilidade</span></div></div><div class="box"><h4>Exercício prático</h4><p>Escolher um look para uma foto de perfil ou postagem.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora que você sabe se vestir para contextos, vamos aprender a comprar sem desperdiçar dinheiro.</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m7">
+        <div class="module-head">
+          <div class="module-num">07</div>
+          <div><span class="tagline">Consumo Inteligente</span><h2>Comprar Melhor</h2><p>Este módulo aumenta muito o valor percebido, porque mostra que o método economiza dinheiro e evita compras erradas.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — Como comprar menos e melhor</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar a comprar por estratégia, não por impulso.</p></div><div class="box"><h4>Conteúdo</h4><p>Necessidade real, lista de compras, estilo, rotina e prioridade.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna percebe que o método protege seu dinheiro.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Economia</span><span>Controle</span><span>Racionalidade</span><span>Segurança</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar uma lista de compras com prioridade alta, média e baixa.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos entender por que tantas compras dão errado.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — Compras por impulso</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mostrar os gatilhos que levam a compras que não combinam com a vida real.</p></div><div class="box"><h4>Conteúdo</h4><p>Promoções, ansiedade, comparação, tendências e compensação emocional.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela identifica padrões de consumo e recupera controle.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Dor</span><span>Consciência</span><span>Contraste</span><span>Autonomia</span></div></div><div class="box"><h4>Exercício prático</h4><p>Analisar 3 compras recentes e classificar: estratégica ou impulso.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos criar um planejamento simples antes de comprar.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — Planejamento de compras</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar a pensar compras por estação, rotina e ocasiões futuras.</p></div><div class="box"><h4>Conteúdo</h4><p>Orçamento, calendário, ocasiões, lacunas e peças de alto uso.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela compra com clareza e menos arrependimento.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Planejamento</span><span>Segurança</span><span>Futuro desejável</span><span>Praticidade</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar o Plano de Compras dos próximos 60 dias.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos falar de qualidade e custo-benefício.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — Tecidos, qualidade e custo-benefício</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Dar critérios para avaliar se uma peça vale o investimento.</p></div><div class="box"><h4>Conteúdo</h4><p>Caimento, acabamento, tecido, costura, transparência, manutenção e durabilidade.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela aprende a olhar além do preço.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Autoridade</span><span>Valor</span><span>Segurança</span><span>Critério</span></div></div><div class="box"><h4>Exercício prático</h4><p>Escolher uma peça do armário e avaliar qualidade usando checklist.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Para fechar, vamos definir suas peças-chave.</p></div></div></details>
+          <details class="lesson"><summary>Aula 5 — Peças-chave para multiplicar looks</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar quais peças têm alto potencial de combinação.</p></div><div class="box"><h4>Conteúdo</h4><p>Blazer, camisa, calça de alfaiataria, jeans bom, vestido versátil, sapato neutro e acessórios.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela entende quais peças sustentam um guarda-roupa inteligente.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Solução</span><span>Clareza</span><span>Economia</span><span>Desejo</span></div></div><div class="box"><h4>Exercício prático</h4><p>Definir as 7 peças-chave que mais fazem falta no guarda-roupa.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos aprender como os detalhes transformam até o look mais simples.</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m8">
+        <div class="module-head">
+          <div class="module-num">08</div>
+          <div><span class="tagline">Refinamento</span><h2>Os Detalhes Que Transformam</h2><p>A aluna aprende que acessórios, acabamento e pequenos elementos são capazes de elevar a percepção de elegância.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — Bolsas e sapatos</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mostrar como bolsa e sapato definem o nível de sofisticação do look.</p></div><div class="box"><h4>Conteúdo</h4><p>Modelos versáteis, cores, proporção, ocasião e acabamento.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela começa a usar bolsa e sapato como estratégia, não como detalhe aleatório.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Status</span><span>Sofisticação</span><span>Autoridade</span><span>Desejo</span></div></div><div class="box"><h4>Exercício prático</h4><p>Separar 3 combinações de bolsa e sapato para diferentes ocasiões.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos para os acessórios perto do rosto.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — Brincos, colares e pontos de luz</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar como acessórios valorizam rosto, pescoço e intenção do look.</p></div><div class="box"><h4>Conteúdo</h4><p>Tamanho, formato, metal, equilíbrio e ocasião.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela entende como parecer mais arrumada com pequenas escolhas.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Resultado rápido</span><span>Beleza</span><span>Facilidade</span><span>Sofisticação</span></div></div><div class="box"><h4>Exercício prático</h4><p>Montar um look básico e transformar apenas com acessórios.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos falar de óculos, relógios e assinatura visual.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — Óculos, relógios e assinatura visual</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Trabalhar detalhes recorrentes que criam reconhecimento.</p></div><div class="box"><h4>Conteúdo</h4><p>Óculos de sol, armações, relógios, pulseiras, cintos e repetição elegante.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela começa a construir consistência visual.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Exclusividade</span><span>Identidade</span><span>Status</span><span>Memorização</span></div></div><div class="box"><h4>Exercício prático</h4><p>Escolher um detalhe que pode virar assinatura pessoal.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos integrar beleza, perfume e acabamento.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — Beleza discreta e acabamento</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Mostrar que cabelo, maquiagem leve e perfume completam a presença.</p></div><div class="box"><h4>Conteúdo</h4><p>Cabelo alinhado, pele leve, batom, unhas, perfume e cuidado pessoal.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela entende que elegância está no conjunto.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Cuidado</span><span>Desejo</span><span>Identidade</span><span>Coerência</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar seu ritual de 10 minutos antes de sair.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora estamos prontas para ir além da roupa: presença.</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m9">
+        <div class="module-head">
+          <div class="module-num">09</div>
+          <div><span class="tagline">Presença</span><h2>Elegância Vai Muito Além da Roupa</h2><p>O módulo de maior diferenciação. A Mariana deixa de ensinar somente looks e passa a ensinar presença, comportamento e comunicação não verbal.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — Postura e linguagem corporal</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar como o corpo comunica segurança ou insegurança.</p></div><div class="box"><h4>Conteúdo</h4><p>Postura, olhar, mãos, andar, sentar e ocupar espaço com elegância.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna percebe que roupa sem postura perde força.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Autoridade</span><span>Consciência</span><span>Status</span><span>Transformação</span></div></div><div class="box"><h4>Exercício prático</h4><p>Gravar um vídeo curto entrando em um ambiente e observar postura.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos falar da primeira impressão completa.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — Como entrar em um ambiente</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar presença prática para reuniões, eventos, igreja, festas e encontros.</p></div><div class="box"><h4>Conteúdo</h4><p>Chegada, ritmo, olhar, sorriso, postura e naturalidade.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela aprende a chegar com mais segurança e menos ansiedade.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Confiança</span><span>Desejo</span><span>Identidade</span><span>Futuro desejável</span></div></div><div class="box"><h4>Exercício prático</h4><p>Praticar uma entrada consciente em casa ou no trabalho.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos entender a elegância no comportamento.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — Elegância no comportamento</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Expandir o conceito de elegância para atitudes, fala e postura social.</p></div><div class="box"><h4>Conteúdo</h4><p>Delicadeza, firmeza, educação, discrição, escuta e presença.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela entende que ser memorável é mais do que estar bonita.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Valores</span><span>Autoridade moral</span><span>Pertencimento</span><span>Identificação</span></div></div><div class="box"><h4>Exercício prático</h4><p>Escolher 3 atitudes elegantes para praticar na semana.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos unir roupa, fala e presença em uma mensagem coerente.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — Comunicação visual e verbal</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Ensinar coerência entre aparência, fala e ambiente.</p></div><div class="box"><h4>Conteúdo</h4><p>Tom de voz, postura, mensagem, imagem e intenção.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna passa a enxergar sua presença de forma integrada.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Coerência</span><span>Autoridade</span><span>Clareza</span><span>Posicionamento</span></div></div><div class="box"><h4>Exercício prático</h4><p>Descrever em uma frase: “O que eu quero que minha presença comunique?”</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>No próximo módulo, vamos transformar tudo isso em assinatura e continuidade.</p></div></div></details>
+        </div>
+      </article>
+
+      <article class="module" id="m10">
+        <div class="module-head">
+          <div class="module-num">10</div>
+          <div><span class="tagline">Legado</span><h2>Tornando-se Uma Mulher Memorável</h2><p>Fechamento emocional e estratégico. A aluna consolida sua assinatura visual e recebe um plano para manter a evolução após o curso.</p></div>
+        </div>
+        <div class="lesson-list">
+          <details class="lesson"><summary>Aula 1 — Como manter sua evolução</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Evitar que a aluna volte aos antigos hábitos após terminar o curso.</p></div><div class="box"><h4>Conteúdo</h4><p>Revisão mensal, fotos de looks, lista de compras, rotina de organização e autocuidado.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela sente que tem um plano para continuar evoluindo.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Continuidade</span><span>Segurança</span><span>Compromisso</span><span>Progresso</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar uma rotina mensal de 30 minutos para revisar estilo e guarda-roupa.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos definir sua assinatura visual.</p></div></div></details>
+          <details class="lesson"><summary>Aula 2 — Construindo sua assinatura visual</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Consolidar os elementos que tornam a imagem da aluna reconhecível.</p></div><div class="box"><h4>Conteúdo</h4><p>Cores, modelagens, acessórios, penteado, perfume, peças recorrentes e palavras-chave.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela passa a se enxergar como uma mulher com identidade clara.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Exclusividade</span><span>Identidade</span><span>Status</span><span>Memorização</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar o Painel da Assinatura Visual com 5 elementos fixos.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Na próxima aula, vamos blindar sua evolução contra erros antigos.</p></div></div></details>
+          <details class="lesson"><summary>Aula 3 — Erros para nunca mais cometer</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Reforçar aprendizados e prevenir recaídas de consumo e insegurança.</p></div><div class="box"><h4>Conteúdo</h4><p>Comprar sem estratégia, copiar tendências, esconder-se no básico, ignorar caimento e vestir-se sem intenção.</p></div><div class="box"><h4>Transformação esperada</h4><p>Ela ganha critérios para proteger sua nova imagem.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Prevenção</span><span>Autoridade</span><span>Clareza</span><span>Contraste</span></div></div><div class="box"><h4>Exercício prático</h4><p>Criar a lista pessoal: “Meus 5 erros que ficam no passado”.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Agora vamos criar seu plano dos próximos 90 dias.</p></div></div></details>
+          <details class="lesson"><summary>Aula 4 — Plano de evolução de 90 dias</summary><div class="lesson-body"><div class="box"><h4>Objetivo</h4><p>Entregar continuidade prática e sensação de fechamento premium.</p></div><div class="box"><h4>Conteúdo</h4><p>Metas mensais, desafios semanais, compras planejadas, fotos de evolução e revisão de guarda-roupa.</p></div><div class="box"><h4>Transformação esperada</h4><p>A aluna termina com clareza do próximo passo e orgulho da evolução.</p></div><div class="box"><h4>Gatilhos mentais</h4><div class="trigger-tags"><span>Progresso</span><span>Compromisso</span><span>Futuro desejável</span><span>Pertencimento</span></div></div><div class="box"><h4>Exercício prático</h4><p>Preencher o Plano de Evolução de 90 Dias.</p></div><div class="box"><h4>Gancho para a próxima aula</h4><p>Você não termina este método apenas sabendo se vestir. Você termina sabendo comunicar quem é.</p></div></div></details>
+        </div>
+      </article>
+    </section>
+
+    <section class="container" id="bonus">
+      <div class="section-title">
+        <h2>Bônus estratégicos</h2>
+        <p>Os bônus aumentam o valor percebido, reduzem objeções e entregam ferramentas práticas para a aluna aplicar o método com mais facilidade.</p>
+      </div>
+      <div class="bonus-grid">
+        <div class="bonus"><b>Bônus 1 — Armário Cápsula</b><p>Guia para montar uma seleção funcional de peças versáteis, reduzindo excesso e facilitando escolhas diárias.</p></div>
+        <div class="bonus"><b>Bônus 2 — Guia Inteligente de Compras</b><p>Material para comprar com critério, evitar impulso e priorizar peças que realmente multiplicam looks.</p></div>
+        <div class="bonus"><b>Bônus 3 — Checklist da Mulher Memorável</b><p>Lista prática para revisar look, caimento, acessórios, coerência e mensagem visual antes de sair.</p></div>
+        <div class="bonus"><b>Bônus 4 — Planner de Estilo</b><p>Ferramenta semanal para planejar looks, ocasiões, combinações e evolução pessoal.</p></div>
+        <div class="bonus"><b>Bônus 5 — Comunidade Mulher Memorável</b><p>Ambiente de pertencimento para compartilhar evolução, receber inspiração e manter consistência.</p></div>
+        <div class="bonus"><b>Bônus 6 — Guia de Dress Code</b><p>Orientações para casamento, formatura, eventos corporativos, entrevistas, jantares, igreja e ocasiões informais.</p></div>
+      </div>
+    </section>
+
+    <section class="container" id="entrega">
+      <div class="section-title">
+        <h2>Entrega final do método</h2>
+        <p>A conclusão precisa ser sentida como uma conquista. A aluna deve sair com um plano claro, uma identidade mais forte e provas visíveis da própria evolução.</p>
+      </div>
+      <div class="promise">
+        <p><strong>Entrega principal:</strong> Plano de Evolução de 90 Dias + Certificado Mulher Memorável™ + Mapa de Estilo + Assinatura Visual + Projeto 7 Looks.</p>
+        <p style="margin-top:12px;"><strong>Objetivo comercial:</strong> ao final do curso, a aluna deve estar naturalmente preparada para continuar em uma comunidade, mentoria em grupo ou consultoria premium com a Mariana Beloti.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <h2>Mulher Memorável™</h2>
+    <p>Este blueprint posiciona o curso não como uma coleção de aulas de moda, mas como uma jornada de imagem, autoestima, elegância e presença. A mulher não compra um curso. Ela compra a possibilidade de se reconhecer, se valorizar e se tornar memorável.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('details.lesson').forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (item.open) {
+          const parent = item.closest('.lesson-list');
+          parent.querySelectorAll('details.lesson').forEach((other) => {
+            if (other !== item) other.removeAttribute('open');
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
